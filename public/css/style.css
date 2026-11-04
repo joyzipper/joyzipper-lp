@@ -253,6 +253,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .hero-proof { padding-bottom: 64px; }
 }
 .hero-proof .container { max-width: 760px; }
+/* PCのみ写真帯の幅をヒーロー文章（760px）より少し広く取り、1枚あたりを大きく見せる */
+@media (min-width: 768px) {
+  .hero-proof .container { max-width: 1040px; }
+}
 .hero-proof-label {
   text-align: center;
   font-size: 0.82rem;
@@ -264,6 +268,9 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 12px;
+}
+@media (min-width: 768px) {
+  .hero-proof-grid { gap: 16px; }
 }
 /* モバイルは5枚全部を並べず、横スクロールで「まだ続きがある」ことを示す */
 @media (max-width: 767px) {
