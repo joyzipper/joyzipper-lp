@@ -246,6 +246,59 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .hero-actions .btn { width: 100%; max-width: 420px; }
 
 /* ========================================================
+   S1B ヒーロー写真帯
+   ======================================================== */
+.hero-proof { padding-top: 0; padding-bottom: 40px; }
+@media (min-width: 768px) {
+  .hero-proof { padding-bottom: 64px; }
+}
+.hero-proof .container { max-width: 760px; }
+.hero-proof-label {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-text-sub);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+.hero-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+/* モバイルは5枚全部を並べず、横スクロールで「まだ続きがある」ことを示す */
+@media (max-width: 767px) {
+  .hero-proof-grid {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    margin: 0 calc(var(--gutter-mobile) * -1);
+    padding-left: var(--gutter-mobile);
+    padding-right: var(--gutter-mobile);
+  }
+  .hero-proof-item {
+    flex: 0 0 30%;
+    scroll-snap-align: start;
+  }
+}
+.hero-proof-item {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-card);
+}
+.hero-proof-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+.hero-proof-item:hover img { transform: scale(1.04); }
+
+/* ========================================================
    S2 課題
    ======================================================== */
 .problem-grid {
