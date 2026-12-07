@@ -733,6 +733,95 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .usp-sub-item p { font-size: 0.92rem; color: var(--color-text-sub); }
 
 /* ========================================================
+   S5B インフルエンサーPRの2つの型（比較表、2026-12-07追加）
+   ======================================================== */
+.compare-table {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  margin: 8px 0 16px;
+}
+.compare-head {
+  display: none;
+}
+@media (min-width: 768px) {
+  .compare-head {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    background: var(--color-bg-soft);
+  }
+  .compare-head-type {
+    padding: 18px 16px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .compare-head-type small { font-weight: 700; }
+  .compare-head-type--highlight {
+    background: var(--color-accent);
+    color: #fff;
+  }
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-border);
+}
+.compare-table > .compare-row:first-of-type { border-top: none; }
+@media (min-width: 768px) {
+  .compare-row { grid-template-columns: 1.1fr 1fr 1fr; }
+}
+.compare-axis {
+  font-weight: 700;
+  padding: 16px 16px 4px;
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .compare-axis {
+    padding: 16px;
+    margin: 0;
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+  }
+}
+.compare-cell {
+  padding: 4px 16px 14px;
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .compare-cell {
+    padding: 16px;
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+  }
+  .compare-cell:last-child { border-right: none; }
+}
+.compare-cell--highlight {
+  color: var(--color-text);
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  .compare-cell--highlight { background: var(--color-bg-soft); }
+}
+.compare-cell-tag {
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+@media (min-width: 768px) {
+  .compare-cell-tag { display: none; }
+}
+.compare-note {
+  font-size: 0.8rem;
+  color: var(--color-text-sub);
+  text-align: center;
+  margin: 0 0 32px;
+}
+
+/* ========================================================
    S6 実績
    ======================================================== */
 .case-grid {
